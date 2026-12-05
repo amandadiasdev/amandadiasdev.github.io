@@ -183,7 +183,7 @@ section { margin-top: var(--space-24); }
 .stat:nth-child(2) { --stat-hover: var(--highlight-orange); }
 .stat:nth-child(3) { --stat-hover: var(--highlight-pink); }
 
-/* Gallery: every photo and clip is cropped to the same square and slides sideways, each with its caption below. */
+/* Gallery: tall photos are cropped to a square and wide ones keep their shape at the same height. Items slide sideways with the caption below. */
 .gallery-nav { display: flex; gap: var(--space-3); }
 .gallery-step { width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid var(--outline); background: var(--surface-container-low); color: var(--on-surface); cursor: pointer; display: grid; place-items: center; box-shadow: var(--shadow-press); transition: transform .12s, box-shadow .12s; }
 .gallery-step:hover { transform: translateY(-2px); box-shadow: 0 5px 0 #1a1a1a; }
@@ -191,10 +191,12 @@ section { margin-top: var(--space-24); }
 .gallery-step:focus-visible, .gallery:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
 .gallery { position: relative; display: flex; gap: var(--space-6); margin-top: var(--space-8); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: var(--radius-md); }
 .gallery::-webkit-scrollbar { display: none; }
-.shot { flex: none; width: 340px; margin: 0; scroll-snap-align: start; }
+.shot { --size: 340px; flex: none; width: var(--size); margin: 0; scroll-snap-align: start; }
 .shot img, .shot video { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius-md); border: 1.5px solid var(--outline-variant); }
 .shot figcaption { display: flex; flex-direction: column; gap: var(--space-2); margin-top: var(--space-3); font-size: 16px; line-height: 24px; text-wrap: pretty; }
 .shot .chip { align-self: flex-start; }
+.shot.wide { width: calc(var(--size) * var(--ratio)); max-width: 82vw; }
+.shot.wide img { aspect-ratio: auto; }
 
 /* About */
 .about { display: grid; grid-template-columns: 280px 1fr; gap: var(--space-12); align-items: start; }
@@ -242,7 +244,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   .nav { display: none; }
   .stage { padding: var(--space-6); }
   .band { padding-block: var(--space-12); }
-  .shot { width: 260px; }
+  .shot { --size: 260px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
