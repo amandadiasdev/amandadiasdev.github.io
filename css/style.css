@@ -197,7 +197,7 @@ footer { border-top: 1.5px solid var(--outline-variant); padding: var(--space-6)
 footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-3); }
 
 /* Balanced lines: short text splits evenly, long text never leaves one word alone. */
-.heading, .card-title, .card-result, .card-did li, .stat, .eyebrow, .btn, .chip { text-wrap: balance; }
+.heading, .hero .lead, .card-title, .card-result, .card-did li, .stat, .eyebrow, .btn, .chip { text-wrap: balance; }
 .lead, .card-problem, p { text-wrap: pretty; }
 
 /* Motion: blocks rise in on scroll, marker strokes draw from the left, cards lift on hover. */

@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Amanda Dias | Software Engineering student</title>
-    <meta name="description" content="Amanda Dias, Software Engineering student at Unipampa. Explainable intrusion detection, machine learning and testable code." />
+    <meta name="description" content="Amanda Dias, Software Engineering student at Unipampa. Software testing and verification, AI agents, and intrusion detection." />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23034f46'/%3E%3Crect x='6' y='13' width='20' height='8' rx='4' fill='%23ffa946' transform='rotate(-6 16 17)'/%3E%3C/svg%3E" />
     <script>
       // Picks the saved theme, or the system one, before the page paints.
@@ -39,10 +39,10 @@
       <div class="wrap hero reveal">
         <div>
           <p class="eyebrow">Software Engineering student · Unipampa, Brazil</p>
-          <h1 class="heading heading-xl">I make models <span class="hl">explain</span> themselves.</h1>
-          <p class="lead">I research explainable intrusion detection. I train models that flag network attacks, then show which features made them decide.</p>
+          <h1 class="heading heading-xl">I build software you can <span class="hl">trust</span>.</h1>
+          <p class="lead">I study how to test and verify software, from data structures to AI agents to intrusion detectors.</p>
           <div class="actions">
-            <a class="btn btn-primary" href="#work">See projects</a>
+            <a class="btn btn-primary" href="#work">See my work</a>
             <a class="btn btn-secondary" href="#research">Read about my research</a>
           </div>
         </div>
@@ -57,7 +57,7 @@
         <div class="reveal">
         <p class="eyebrow">Selected work</p>
         <h2 class="heading">Projects I <span class="hl hl-orange">built</span></h2>
-        <p class="lead">Research prototypes, developer tools, course projects and my thesis idea. Private repositories are described without links.</p>
+        <p class="lead">Research prototypes, developer tools, class projects, and my thesis idea. Private repos are listed without links.</p>
         </div>
         <div class="seg" role="group" aria-label="Filter projects by area">
           <button type="button" aria-pressed="true" data-area="all">All</button>
@@ -72,11 +72,11 @@
           <article class="card reveal" data-area="security">
             <div class="card-chips"><span class="chip chip-security">Security</span><span class="chip chip-team">Thesis idea</span></div>
             <h3 class="card-title">Verified AI agents for intrusion detection rules</h3>
-            <p class="card-problem">AI agents can now write and repair intrusion detection rules, and one bad rule can miss attacks or flood analysts with false alarms.</p>
+            <p class="card-problem">AI agents can now write and fix intrusion detection rules, but a single bad rule can miss attacks or bury analysts in false alarms.</p>
             <ul class="card-did">
-              <li>Treats an IDS rule set as software under maintenance, with an AI agent that proposes new or refactored rules</li>
-              <li>Plans a deterministic pipeline of parser checks, static analysis, replay of labeled events and differential tests that accepts or rejects each rule</li>
-              <li>Will measure how much each check improves rule quality, with mutation analysis to test the tests</li>
+              <li>Treats an IDS rule set like code under maintenance, with an AI agent that suggests new or refactored rules</li>
+              <li>Proposes a deterministic pipeline (parser checks, static analysis, labeled event replay, and differential tests) that accepts or rejects each rule</li>
+              <li>Will measure how much each check improves rule quality, using mutation analysis to test the tests</li>
             </ul>
             <p class="card-result">Undergraduate thesis proposal, advised by Prof. Silvio Ereno Quincozes</p>
             <div class="card-foot">
@@ -87,12 +87,12 @@
           <article class="card reveal" data-area="security">
             <div class="card-chips"><span class="chip chip-security">Security</span><span class="chip chip-team">Research team</span></div>
             <h3 class="card-title">Jev IDS</h3>
-            <p class="card-problem">Can a network attack be detected from one flow and five labeled examples?</p>
+            <p class="card-problem">Can you detect a network attack from a single flow and five labeled examples?</p>
             <ul class="card-did">
-              <li>Built a detector that receives one flow plus five examples and returns a typed verdict with the attack class</li>
+              <li>Built a detector that takes one flow plus five examples and returns a typed verdict naming the attack class</li>
               <li>Benchmarked it on <span class="nb">NSL-KDD</span> against an LLM and a Random Forest</li>
             </ul>
-            <p class="card-result">Pilot F1 0.86, 4.8x faster than the LLM, 15x fewer false alarms than the Random Forest</p>
+            <p class="card-result">Pilot F1 of 0.86, 4.8x faster than the LLM, and 15x fewer false alarms than the Random Forest</p>
             <div class="card-foot">
               <ul class="card-stack"><li>Python</li><li>scikit-learn</li><li>NSL-KDD</li></ul>
               <a class="card-link" href="https://github.com/jev-ids/jev-ids">View on GitHub</a>
@@ -102,11 +102,11 @@
           <article class="card reveal" data-area="security">
             <div class="card-chips"><span class="chip chip-security">Security</span><span class="chip chip-private">Private repository</span></div>
             <h3 class="card-title">TraceXAI-IDS</h3>
-            <p class="card-problem">Operators of electrical substations need to know why a detector raised an alert.</p>
+            <p class="card-problem">Substation operators need to know why a detector raised an alert.</p>
             <ul class="card-did">
               <li>Trained XGBoost on IEC 61850 substation traffic and used SHAP to rank the features behind each alert</li>
-              <li>Built two AI agents that work as a team, one that points out red flags and one that audits them against <span class="nb">rule-based</span> checks</li>
-              <li>Compared them with a <span class="nb">single-LLM</span> baseline that gets the same evidence and model, so only the architecture changes</li>
+              <li>Built a pair of AI agents, one that spots red flags and one that audits them with <span class="nb">rule-based</span> checks</li>
+              <li>Compared the pair with a <span class="nb">single-LLM</span> baseline that gets the same model and evidence, so the architecture is the only variable</li>
             </ul>
             <div class="card-foot">
               <ul class="card-stack"><li>Python</li><li>XGBoost</li><li>SHAP</li><li>Agno</li></ul>
@@ -118,9 +118,9 @@
             <h3 class="card-title">Agentic IDS</h3>
             <p class="card-problem">Can a language model spot attacks in network sessions without training on labeled data?</p>
             <ul class="card-did">
-              <li>Replayed a dataset as a stream and sent only the ten traffic features of each session to an LLM agent</li>
-              <li>Kept the labels aside as the answer key and scored every verdict with precision, recall and F1</li>
-              <li>Used the reasons the agent gives as its explanation layer</li>
+              <li>Replayed a dataset as a stream and sent an LLM agent only the ten traffic features of each session</li>
+              <li>Held back the labels as an answer key and scored every verdict on precision, recall, and F1</li>
+              <li>Used the agent's stated reasoning as the explanation layer</li>
             </ul>
             <div class="card-foot">
               <ul class="card-stack"><li>Python</li><li>Agno</li><li>LLM agents</li></ul>
@@ -133,9 +133,9 @@
             <p class="card-problem">Do AI coding agents follow the conventions of the repository they work in?</p>
             <ul class="card-did">
               <li>Designed a controlled experiment with Claude Code on a Python repository</li>
-              <li>Published the protocol, the raw data and the analysis scripts as a replication package</li>
+              <li>Published the protocol, raw data, and analysis scripts as a replication package</li>
             </ul>
-            <p class="card-result">120 recorded and analyzed sessions</p>
+            <p class="card-result">120 sessions recorded and analyzed</p>
             <div class="card-foot">
               <ul class="card-stack"><li>Python</li><li>Experiment design</li></ul>
               <a class="card-link" href="https://github.com/amandadiasdev/vv-convencoes-locais-ia-publico">View on GitHub</a>
@@ -145,11 +145,11 @@
           <article class="card reveal" data-area="tools">
             <div class="card-chips"><span class="chip chip-tools">Developer tools</span></div>
             <h3 class="card-title">PyPipMan</h3>
-            <p class="card-problem">Python projects pile up packages nobody uses and miss packages the code imports.</p>
+            <p class="card-problem">Python projects pile up packages nobody uses and forget to declare ones the code imports.</p>
             <ul class="card-did">
-              <li>Parsed pyproject.toml, requirements and lock files, then walked the source code with the AST</li>
-              <li>Reported ghost, zombie, missing, unused and outdated packages, checked against PyPI</li>
-              <li>Shipped a CLI, an <span class="nb">arrow-key</span> TUI and a Tkinter dashboard</li>
+              <li>Parsed pyproject.toml, requirements files, and lock files, then walked the source code's AST</li>
+              <li>Flagged ghost, zombie, missing, unused, and outdated packages, cross-checked against PyPI</li>
+              <li>Shipped a CLI, an <span class="nb">arrow-key</span> TUI, and a Tkinter dashboard</li>
             </ul>
             <div class="card-foot">
               <ul class="card-stack"><li>Python</li><li>AST</li><li>Click</li><li>rich</li></ul>
@@ -160,11 +160,11 @@
           <article class="card reveal" data-area="tools">
             <div class="card-chips"><span class="chip chip-tools">Developer tools</span><span class="chip chip-private">Private repository</span><span class="chip chip-team">Team of 5</span></div>
             <h3 class="card-title">LoupeAI</h3>
-            <p class="card-problem">Millions of GitHub pull request comments are too many to read by hand.</p>
+            <p class="card-problem">Millions of GitHub pull request comments are far too many to read by hand.</p>
             <ul class="card-did">
-              <li>Built a functional pipeline with pure functions, lazy evaluation and memoization to clean, filter and aggregate the data</li>
-              <li>Used LLMs to classify each record and to write a short summary of each project's review culture</li>
-              <li>Presented the results in a Streamlit app with export to CSV, JSON, Markdown and PDF</li>
+              <li>Built a functional pipeline with pure functions, lazy evaluation, and memoization to clean, filter, and aggregate the data</li>
+              <li>Used LLMs to classify each record and summarize each project's review culture</li>
+              <li>Showed the results in a Streamlit app that exports to CSV, JSON, Markdown, and PDF</li>
             </ul>
             <div class="card-foot">
               <ul class="card-stack"><li>Python</li><li>Streamlit</li><li>LLMs</li></ul>
@@ -174,11 +174,11 @@
           <article class="card reveal" data-area="algo">
             <div class="card-chips"><span class="chip chip-algo">Algorithms and systems</span><span class="chip chip-private">Private repository</span><span class="chip chip-team">Team of 5</span></div>
             <h3 class="card-title">Release planning with a genetic algorithm</h3>
-            <p class="card-problem">Which requirements go into the next release when hours are fixed and the team wants high satisfaction with low risk?</p>
+            <p class="card-problem">Which requirements make the next release when hours are capped and the team wants high satisfaction at low risk?</p>
             <ul class="card-did">
-              <li>Modeled the choice as a multiobjective 0/1 knapsack problem</li>
-              <li>Solved it with a classic genetic algorithm ranked by Pareto dominance</li>
-              <li>Picked a single plan from the Pareto front based on the risk a manager accepts</li>
+              <li>Modeled the choice as a <span class="nb">multi-objective</span> 0/1 knapsack problem</li>
+              <li>Solved it with a classic genetic algorithm that ranks solutions by Pareto dominance</li>
+              <li>Picked one plan from the Pareto front based on how much risk a manager will accept</li>
             </ul>
             <div class="card-foot">
               <ul class="card-stack"><li>Python</li><li>JavaScript</li><li>Genetic algorithms</li></ul>
@@ -188,12 +188,12 @@
           <article class="card reveal" data-area="algo">
             <div class="card-chips"><span class="chip chip-algo">Algorithms and systems</span><span class="chip chip-private">Private repository</span></div>
             <h3 class="card-title">Preen Sort</h3>
-            <p class="card-problem">Can a sorting algorithm discovered by sorting arrays by hand beat the classics?</p>
+            <p class="card-problem">Can a sorting algorithm I found by sorting arrays by hand beat the classics?</p>
             <ul class="card-did">
-              <li>Designed Preen Sort, which scans from both ends and remembers which neighbor pairs are already in order</li>
+              <li>Designed Preen Sort, which scans from both ends and remembers which adjacent pairs are already in order</li>
               <li>Benchmarked it against five classic algorithms on 9,000 arrays</li>
             </ul>
-            <p class="card-result">1st of 6 on nearly sorted arrays, 6th of 6 on random ones</p>
+            <p class="card-result">Ranked 1st of 6 on nearly sorted arrays and last on random ones</p>
             <div class="card-foot">
               <ul class="card-stack"><li>Python</li><li>C++</li><li>JavaScript</li></ul>
             </div>
@@ -202,10 +202,10 @@
           <article class="card reveal" data-area="algo">
             <div class="card-chips"><span class="chip chip-algo">Algorithms and systems</span><span class="chip chip-team">Team project</span></div>
             <h3 class="card-title">Augmented AVL Tree</h3>
-            <p class="card-problem">Answer <span class="nb">range-maximum</span> queries on a set that keeps changing.</p>
+            <p class="card-problem">How do you answer <span class="nb">range-maximum</span> queries on a set that keeps changing?</p>
             <ul class="card-did">
-              <li>Built an AVL tree with parent links and <span class="nb">per-node</span> height, size and subtree maximum</li>
-              <li>Checked it with property tests against a sorted list, a structural validator and trace comparison with an oracle</li>
+              <li>Built an AVL tree with parent links that stores height, size, and subtree maximum in each node</li>
+              <li>Tested it with property tests against a sorted list, a structural validator, and trace comparisons against an oracle</li>
             </ul>
             <div class="card-foot">
               <ul class="card-stack"><li>Python</li><li>Data structures</li><li>Testing</li></ul>
@@ -216,10 +216,10 @@
           <article class="card reveal" data-area="algo">
             <div class="card-chips"><span class="chip chip-algo">Algorithms and systems</span></div>
             <h3 class="card-title">Bank race condition lab</h3>
-            <p class="card-problem">What happens when several ATM threads change the same balance at once?</p>
+            <p class="card-problem">What happens when several ATM threads update the same balance at once?</p>
             <ul class="card-did">
-              <li>Showed lost updates without mutual exclusion and fixed them with a Semaphore(1)</li>
-              <li>Wrote an auditor that finds lost updates in the trace</li>
+              <li>Showed how updates get lost without mutual exclusion, then fixed it with a Semaphore(1)</li>
+              <li>Wrote an auditor that spots lost updates in the execution trace</li>
             </ul>
             <div class="card-foot">
               <ul class="card-stack"><li>Python</li><li>Threads</li><li>Concurrency</li></ul>
@@ -230,10 +230,10 @@
           <article class="card reveal" data-area="product">
             <div class="card-chips"><span class="chip chip-product">Product and web</span><span class="chip chip-private">Private repository</span></div>
             <h3 class="card-title">SmartCEO</h3>
-            <p class="card-problem">A public dental specialty center tracks its referral waitlist from Brazil's public health system (SUS) in spreadsheets.</p>
+            <p class="card-problem">A public dental specialty clinic tracks its waitlist of referrals from SUS, Brazil's public health system, <span class="nb">in spreadsheets.</span></p>
             <ul class="card-did">
-              <li>Wrote the specification and the architecture of a web app that orders patients by priority</li>
-              <li>Planned how staff follow each referral from the waitlist to treatment</li>
+              <li>Wrote the spec and architecture for a web app that ranks patients by priority</li>
+              <li>Mapped how staff track each referral from waitlist to treatment</li>
             </ul>
             <div class="card-foot">
               <ul class="card-stack"><li>Specification</li><li>Architecture</li></ul>
@@ -247,7 +247,7 @@
         <div class="stage reveal">
           <p class="eyebrow">Research</p>
           <h2 class="heading">Explainable intrusion <span class="hl hl-orange">detection</span></h2>
-          <p class="body">I'm an undergraduate research fellow in XAIID, a project on intelligent and explainable intrusion detection for cyber-physical systems, advised by Prof. Silvio Ereno Quincozes. Power grids and industrial plants mix software with physical machines, so an intrusion can cause real damage. I train models that detect attacks and use Explainable AI (XAI) to show people why a sample was flagged.</p>
+          <p class="body">I'm an undergraduate research fellow on XAIID, a project on intelligent, explainable intrusion detection for cyber-physical systems, advised by Prof. Silvio Ereno Quincozes. Power grids and industrial plants run on software wired to physical machines, so an intrusion can do real damage. I train models that detect attacks, then use explainable AI (XAI) to show why a sample got flagged.</p>
           <div class="stage-stats">
             <div class="stat"><b>F1 0.86</b>Jev IDS pilot on NSL-KDD</div>
             <div class="stat"><b>120</b>Claude Code sessions in the conventions study</div>
@@ -261,8 +261,8 @@
         <div>
           <p class="eyebrow">About</p>
           <h2 class="heading">How I <span class="hl hl-pink">work</span></h2>
-          <p>I'm Amanda, a Software Engineering student at the Federal University of Pampa (Unipampa), in Alegrete, southern Brazil. I like understanding how things work under the hood, from data structures and concurrency to object-oriented design.</p>
-          <p>I write the plan before the code, test what I build and report the numbers as they came out, including when an idea loses.</p>
+          <p>I'm Amanda, a software engineering student at the Federal University of Pampa (Unipampa) in Alegrete, in southern Brazil. I like knowing how things work under the hood, from data structures and concurrency to object-oriented design.</p>
+          <p>I plan before I code, test what I build, and report the numbers as they are, even when an idea doesn't pan out.</p>
           <div class="skills">
             <div><h3>Languages</h3><ul><li>Python</li><li>Java</li><li>JavaScript</li><li>TypeScript</li></ul></div>
             <div><h3>Areas</h3><ul><li>Machine learning</li><li>Cybersecurity</li><li>Data structures</li><li>Concurrency</li><li>Testing</li></ul></div>
@@ -275,7 +275,7 @@
         <div class="wrap reveal">
           <p class="eyebrow">Contact</p>
           <h2 class="heading">Let's <span class="hl hl-lavender">talk</span></h2>
-          <p class="lead">I'm open to internships and research collaborations. Write to me or find me online.</p>
+          <p class="lead">I'm open to internships and research collaborations. Drop me a line or find me online.</p>
           <div class="actions">
             <a class="btn btn-primary" href="mailto:eusouamandadias@gmail.com">Email me</a>
             <a class="btn btn-secondary" href="https://github.com/amandadiasdev">GitHub</a>
@@ -289,7 +289,7 @@
     <footer>
       <div class="wrap">
         <span>Amanda Dias · Alegrete, Brazil</span>
-        <span>Plain HTML, CSS and a little JavaScript, hosted on GitHub Pages.</span>
+        <span>Built with plain HTML, CSS, and a bit of JavaScript. Hosted on GitHub Pages.</span>
       </div>
     </footer>
 
