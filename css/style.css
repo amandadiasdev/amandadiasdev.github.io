@@ -120,6 +120,7 @@ section { margin-top: var(--space-24); }
 .hl-orange::before { background: var(--highlight-orange); }
 .hl-pink::before { background: var(--highlight-pink); }
 .hl-lavender::before { background: var(--highlight-lavender); }
+.hl-tail { margin-left: .16em; }
 
 /* Section heading */
 .eyebrow { margin: 0 0 var(--space-4); font: 700 13px/16px var(--font-body); letter-spacing: .08em; text-transform: uppercase; color: var(--on-surface-variant); }
