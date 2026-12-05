@@ -10,6 +10,8 @@
     <script>
       // Picks the saved theme, or the system one, before the page paints.
       document.documentElement.dataset.theme = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      // Marking that scripts run, so scroll animations only hide content when they can show it again.
+      document.documentElement.classList.add("js");
     </script>
     <link rel="stylesheet" href="css/style.css" />
   </head>
@@ -30,10 +32,11 @@
           <svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" /></svg>
         </button>
       </div>
+      <span class="progress" aria-hidden="true"></span>
     </header>
 
     <main>
-      <div class="wrap hero">
+      <div class="wrap hero reveal">
         <div>
           <p class="eyebrow">Software Engineering student · Unipampa, Brazil</p>
           <h1 class="heading heading-xl">I make models <span class="hl">explain</span> themselves.</h1>
@@ -49,10 +52,13 @@
         </div>
       </div>
 
-      <section id="work" class="wrap">
+      <section id="work" class="band">
+       <div class="wrap">
+        <div class="reveal">
         <p class="eyebrow">Selected work</p>
         <h2 class="heading">Projects I <span class="hl hl-orange">built</span></h2>
-        <p class="lead">Research prototypes, developer tools and course projects. Private repositories are described without links.</p>
+        <p class="lead">Research prototypes, developer tools, course projects and my thesis idea. Private repositories are described without links.</p>
+        </div>
         <div class="seg" role="group" aria-label="Filter projects by area">
           <button type="button" aria-pressed="true" data-area="all">All</button>
           <button type="button" aria-pressed="false" data-area="security">Security</button>
@@ -63,7 +69,22 @@
         </div>
 
         <div class="grid">
-          <article class="card" data-area="security">
+          <article class="card reveal" data-area="security">
+            <div class="card-chips"><span class="chip chip-security">Security</span><span class="chip chip-team">Thesis idea</span></div>
+            <h3 class="card-title">Verified AI agents for intrusion detection rules</h3>
+            <p class="card-problem">AI agents can now write and repair intrusion detection rules, and one bad rule can miss attacks or flood analysts with false alarms.</p>
+            <ul class="card-did">
+              <li>Treats an IDS rule set as software under maintenance, with an AI agent that proposes new or refactored rules</li>
+              <li>Plans a deterministic pipeline of parser checks, static analysis, replay of labeled events and differential tests that accepts or rejects each rule</li>
+              <li>Will measure how much each check improves rule quality, with mutation analysis to test the tests</li>
+            </ul>
+            <p class="card-result">Undergraduate thesis proposal, advised by Prof. Silvio Ereno Quincozes</p>
+            <div class="card-foot">
+              <ul class="card-stack"><li>AI agents</li><li>Differential testing</li><li>Mutation analysis</li></ul>
+            </div>
+          </article>
+
+          <article class="card reveal" data-area="security">
             <div class="card-chips"><span class="chip chip-security">Security</span><span class="chip chip-team">Research team</span></div>
             <h3 class="card-title">Jev IDS</h3>
             <p class="card-problem">Can a network attack be detected from one flow and five labeled examples?</p>
@@ -78,7 +99,7 @@
             </div>
           </article>
 
-          <article class="card" data-area="security">
+          <article class="card reveal" data-area="security">
             <div class="card-chips"><span class="chip chip-security">Security</span><span class="chip chip-private">Private repository</span></div>
             <h3 class="card-title">TraceXAI-IDS</h3>
             <p class="card-problem">Operators of electrical substations need to know why a detector raised an alert.</p>
@@ -92,7 +113,7 @@
             </div>
           </article>
 
-          <article class="card" data-area="security">
+          <article class="card reveal" data-area="security">
             <div class="card-chips"><span class="chip chip-security">Security</span><span class="chip chip-private">Private repository</span></div>
             <h3 class="card-title">Agentic IDS</h3>
             <p class="card-problem">Can a language model spot attacks in network sessions without training on labeled data?</p>
@@ -106,7 +127,7 @@
             </div>
           </article>
 
-          <article class="card" data-area="ai">
+          <article class="card reveal" data-area="ai">
             <div class="card-chips"><span class="chip chip-ai">AI research</span></div>
             <h3 class="card-title">AI agents vs. local conventions</h3>
             <p class="card-problem">Do AI coding agents follow the conventions of the repository they work in?</p>
@@ -121,7 +142,7 @@
             </div>
           </article>
 
-          <article class="card" data-area="tools">
+          <article class="card reveal" data-area="tools">
             <div class="card-chips"><span class="chip chip-tools">Developer tools</span></div>
             <h3 class="card-title">PyPipMan</h3>
             <p class="card-problem">Python projects pile up packages nobody uses and miss packages the code imports.</p>
@@ -136,7 +157,7 @@
             </div>
           </article>
 
-          <article class="card" data-area="tools">
+          <article class="card reveal" data-area="tools">
             <div class="card-chips"><span class="chip chip-tools">Developer tools</span><span class="chip chip-private">Private repository</span><span class="chip chip-team">Team of 5</span></div>
             <h3 class="card-title">LoupeAI</h3>
             <p class="card-problem">Millions of GitHub pull request comments are too many to read by hand.</p>
@@ -150,7 +171,7 @@
             </div>
           </article>
 
-          <article class="card" data-area="algo">
+          <article class="card reveal" data-area="algo">
             <div class="card-chips"><span class="chip chip-algo">Algorithms and systems</span><span class="chip chip-private">Private repository</span><span class="chip chip-team">Team of 5</span></div>
             <h3 class="card-title">Release planning with a genetic algorithm</h3>
             <p class="card-problem">Which requirements go into the next release when hours are fixed and the team wants high satisfaction with low risk?</p>
@@ -164,7 +185,7 @@
             </div>
           </article>
 
-          <article class="card" data-area="algo">
+          <article class="card reveal" data-area="algo">
             <div class="card-chips"><span class="chip chip-algo">Algorithms and systems</span><span class="chip chip-private">Private repository</span></div>
             <h3 class="card-title">Preen Sort</h3>
             <p class="card-problem">Can a sorting algorithm discovered by sorting arrays by hand beat the classics?</p>
@@ -178,7 +199,7 @@
             </div>
           </article>
 
-          <article class="card" data-area="algo">
+          <article class="card reveal" data-area="algo">
             <div class="card-chips"><span class="chip chip-algo">Algorithms and systems</span><span class="chip chip-team">Team project</span></div>
             <h3 class="card-title">Augmented AVL Tree</h3>
             <p class="card-problem">Answer <span class="nb">range-maximum</span> queries on a set that keeps changing.</p>
@@ -192,7 +213,7 @@
             </div>
           </article>
 
-          <article class="card" data-area="algo">
+          <article class="card reveal" data-area="algo">
             <div class="card-chips"><span class="chip chip-algo">Algorithms and systems</span></div>
             <h3 class="card-title">Bank race condition lab</h3>
             <p class="card-problem">What happens when several ATM threads change the same balance at once?</p>
@@ -206,7 +227,7 @@
             </div>
           </article>
 
-          <article class="card" data-area="product">
+          <article class="card reveal" data-area="product">
             <div class="card-chips"><span class="chip chip-product">Product and web</span><span class="chip chip-private">Private repository</span></div>
             <h3 class="card-title">SmartCEO</h3>
             <p class="card-problem">A public dental specialty center tracks its referral waitlist from Brazil's public health system (SUS) in spreadsheets.</p>
@@ -219,10 +240,11 @@
             </div>
           </article>
         </div>
+       </div>
       </section>
 
       <section id="research" class="wrap">
-        <div class="stage">
+        <div class="stage reveal">
           <p class="eyebrow">Research</p>
           <h2 class="heading">Explainable intrusion <span class="hl hl-orange">detection</span></h2>
           <p class="body">I'm an undergraduate research fellow in XAIID, a project on intelligent and explainable intrusion detection for cyber-physical systems, advised by Prof. Silvio Ereno Quincozes. Power grids and industrial plants mix software with physical machines, so an intrusion can cause real damage. I train models that detect attacks and use Explainable AI (XAI) to show people why a sample was flagged.</p>
@@ -234,8 +256,8 @@
         </div>
       </section>
 
-      <section id="about" class="wrap about">
-        <img class="photo" src="assets/photo.jpg" alt="Amanda Dias smiling at her desk" width="280" height="350" loading="lazy" />
+      <section id="about" class="wrap about reveal">
+        <img class="photo" src="assets/photo.jpg?v=2" alt="Amanda Dias smiling at her desk" width="280" height="350" loading="lazy" />
         <div>
           <p class="eyebrow">About</p>
           <h2 class="heading">How I <span class="hl hl-pink">work</span></h2>
@@ -249,13 +271,17 @@
         </div>
       </section>
 
-      <section id="contact" class="wrap contact">
-        <p class="eyebrow">Contact</p>
-        <h2 class="heading">Let's <span class="hl hl-lavender">talk</span></h2>
-        <p class="lead">I'm open to internships and research collaborations. GitHub is the best place to reach me.</p>
-        <div class="actions">
-          <a class="btn btn-primary" href="https://github.com/amandadiasdev">GitHub profile</a>
-          <a class="btn btn-ghost" href="#work">Back to projects</a>
+      <section id="contact" class="band contact">
+        <div class="wrap reveal">
+          <p class="eyebrow">Contact</p>
+          <h2 class="heading">Let's <span class="hl hl-lavender">talk</span></h2>
+          <p class="lead">I'm open to internships and research collaborations. Write to me or find me online.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="mailto:eusouamandadias@gmail.com">Email me</a>
+            <a class="btn btn-secondary" href="https://github.com/amandadiasdev">GitHub</a>
+            <a class="btn btn-secondary" href="https://www.instagram.com/amandadiasdev/">Instagram</a>
+          </div>
+          <p class="contact-mail"><span class="nb">eusouamandadias@gmail.com</span> · <span class="nb">@amandadiasdev</span></p>
         </div>
       </section>
     </main>

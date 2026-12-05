@@ -6,13 +6,13 @@ Portfólio pessoal de página única, publicado com GitHub Pages. Segue o design
 
 ## Estrutura
 
-| Arquivo            | Responsabilidade                                                      |
-| ------------------ | --------------------------------------------------------------------- |
-| `index.html`       | Conteúdo da página: apresentação, projetos, pesquisa, sobre e contato |
-| `css/style.css`    | Tokens de cor e tipografia, componentes do design system e layout     |
-| `js/main.js`       | Filtro dos projetos por área e troca entre tema claro e escuro        |
-| `assets/photo.jpg` | Foto da seção "About"                                                 |
-| `.nojekyll`        | Diz ao GitHub Pages para publicar os arquivos como estão              |
+| Arquivo            | Responsabilidade                                                              |
+| ------------------ | ----------------------------------------------------------------------------- |
+| `index.html`       | Conteúdo da página: apresentação, projetos, pesquisa, sobre e contato         |
+| `css/style.css`    | Tokens de cor e tipografia, componentes do design system e layout             |
+| `js/main.js`       | Filtro por área, cores dos cartões, tema claro e escuro, animações de rolagem |
+| `assets/photo.jpg` | Foto da seção "About"                                                         |
+| `.nojekyll`        | Diz ao GitHub Pages para publicar os arquivos como estão                      |
 
 ## Rodar localmente
 
@@ -24,7 +24,7 @@ Depois acesse `http://localhost:8765`.
 
 ## Editar projetos
 
-Cada projeto é um `<article class="card">` em `index.html`. O atributo `data-area` liga o cartão ao filtro (`security`, `ai`, `tools`, `algo` ou `product`). Repositórios privados levam o chip `Private repository` e nenhum link.
+Cada projeto é um `<article class="card reveal">` em `index.html`. As três cores dos cartões se alternam sozinhas, pelo `js/main.js`. O atributo `data-area` liga o cartão ao filtro (`security`, `ai`, `tools`, `algo` ou `product`). Repositórios privados levam o chip `Private repository` e nenhum link.
 
 ## Publicar
 

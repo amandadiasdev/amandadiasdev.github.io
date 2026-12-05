@@ -2,8 +2,8 @@
 
 @import url("https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600..800&display=swap");
 
-/* Tokens */
-:root {
+/* Tokens. A .band keeps the light values in both themes, so it reads as a light block on the dark page. */
+:root, .band {
   --surface: #ffffeb;
   --surface-container-low: #fffdf7;
   --surface-container: #f4f4dc;
@@ -88,6 +88,7 @@ section { margin-top: var(--space-24); }
 .nav a:hover { text-decoration: underline; }
 .theme { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--outline); background: transparent; color: var(--on-surface); cursor: pointer; display: grid; place-items: center; }
 .theme:focus-visible, .nav a:focus-visible, .brand:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+.progress { position: absolute; left: 0; bottom: -1.5px; width: 100%; height: 4px; background: var(--highlight-coral); transform: scaleX(0); transform-origin: left; }
 .theme .moon, [data-theme="dark"] .theme .sun { display: none; }
 [data-theme="dark"] .theme .moon { display: block; }
 
@@ -155,6 +156,15 @@ section { margin-top: var(--space-24); }
 .card-stack li { font: 500 14px/20px var(--font-mono); background: var(--surface-container); border-radius: var(--radius-sm); padding: 2px 8px; }
 .card-link { font-weight: 700; }
 
+/* Light band and card colors: three tones cycle over the visible cards (js/main.js). */
+.band { background: var(--surface-container-low); color: var(--on-surface); padding-block: var(--space-24); border-block: 1.5px solid var(--outline-variant); }
+.card[data-tone] { border-color: transparent; }
+.card[data-tone="1"] { background: var(--primary-container); }
+.card[data-tone="2"] { background: var(--secondary-container); }
+.card[data-tone="3"] { background: color-mix(in srgb, var(--highlight-pink) 60%, #ffffff); }
+.card[data-tone] .chip:not(.chip-private) { box-shadow: inset 0 0 0 1.5px rgba(26, 26, 26, .5); }
+.card[data-tone] .card-stack li { background: rgba(255, 253, 247, .7); }
+
 /* Stage: the one deep green section */
 .stage { background: var(--primary); color: var(--on-primary); border-radius: var(--radius-lg); padding: var(--space-12); }
 [data-theme="dark"] .stage { background: var(--primary-container); color: var(--on-primary-container); }
@@ -162,8 +172,12 @@ section { margin-top: var(--space-24); }
 .stage .heading { color: inherit; }
 .stage p.body { max-width: 40em; margin: var(--space-6) 0 0; font-size: 19px; line-height: 30px; }
 .stage-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-6); margin-top: var(--space-8); }
-.stat { border: 1.5px solid currentColor; border-radius: var(--radius-md); padding: var(--space-6); }
+.stat { border: 1.5px solid currentColor; border-radius: var(--radius-md); padding: var(--space-6); transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease, color .2s ease; }
 .stat b { display: block; font: 800 34px/40px var(--font-display); }
+.stat:hover { transform: translateY(-4px) rotate(-1deg); background: var(--stat-hover); color: var(--on-highlight); border-color: var(--on-highlight); box-shadow: 0 6px 0 #1a1a1a; }
+.stat:nth-child(1) { --stat-hover: var(--highlight-coral); }
+.stat:nth-child(2) { --stat-hover: var(--highlight-orange); }
+.stat:nth-child(3) { --stat-hover: var(--highlight-pink); }
 
 /* About */
 .about { display: grid; grid-template-columns: 280px 1fr; gap: var(--space-12); align-items: start; }
@@ -175,8 +189,9 @@ section { margin-top: var(--space-24); }
 .skills li { font: 500 14px/20px var(--font-mono); background: var(--surface-container); border-radius: var(--radius-sm); padding: 2px 8px; }
 
 /* Contact and footer */
-.contact { text-align: center; padding-bottom: var(--space-24); }
-.contact .lead { margin-left: auto; margin-right: auto; }
+.contact { text-align: center; }
+.contact .lead { margin-left: auto; margin-right: auto; max-width: none; text-wrap: balance; }
+.contact-mail { margin: var(--space-6) 0 0; color: var(--on-surface-variant); font-size: 15px; }
 .contact .actions { justify-content: center; }
 footer { border-top: 1.5px solid var(--outline-variant); padding: var(--space-6) 0; color: var(--on-surface-variant); font-size: 15px; }
 footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-3); }
@@ -184,6 +199,14 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 /* Balanced lines: short text splits evenly, long text never leaves one word alone. */
 .heading, .card-title, .card-result, .card-did li, .stat, .eyebrow, .btn, .chip { text-wrap: balance; }
 .lead, .card-problem, p { text-wrap: pretty; }
+
+/* Motion: blocks rise in on scroll, marker strokes draw from the left, cards lift on hover. */
+.js .reveal { opacity: 0; transform: translateY(28px); transition: opacity .6s ease, transform .6s cubic-bezier(.2, .8, .2, 1), box-shadow .2s; }
+.js .reveal.is-in { opacity: 1; transform: none; }
+.js .card.reveal.is-in:nth-child(2n) { transition-delay: .08s; }
+.js .reveal .hl::before { transform: rotate(-1.2deg) scaleX(0); transform-origin: left center; transition: transform .7s cubic-bezier(.2, .8, .2, 1) .3s; }
+.js .reveal.is-in .hl::before { transform: rotate(-1.2deg) scaleX(1); }
+.js .card.reveal.is-in:hover { transform: translateY(-4px); box-shadow: 0 6px 0 #1a1a1a; transition-duration: .2s; transition-delay: 0s; }
 
 /* Small screens */
 @media (max-width: 860px) {
@@ -201,12 +224,16 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   .heading-xl { font-size: 44px; line-height: 48px; }
   .nav { display: none; }
   .stage { padding: var(--space-6); }
+  .band { padding-block: var(--space-12); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .spin svg { animation: none; }
-  .btn { transition: none; }
+  .btn, .stat { transition: none; }
+  .stat:hover { transform: none; }
+  .js .reveal, .js .reveal .hl::before { opacity: 1; transform: none; transition: none; }
+  .js .reveal .hl::before { transform: rotate(-1.2deg); }
 }
 
 .nb { white-space: nowrap; }
