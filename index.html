@@ -1,60 +1,272 @@
 <!doctype html>
+<!-- Portfolio of Amanda Dias: one page with hero, projects (public and private), research, about and contact. Styles in css/style.css, filter and theme toggle in js/main.js. -->
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Amanda Dias | Terminal</title>
-    <meta
-      name="description"
-      content="Interactive portfolio of Amanda Dias, Software Engineering student. Type commands to explore."
-    />
-    <link
-      rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23070c10'/%3E%3Ctext x='6' y='23' font-family='monospace' font-size='18' fill='%2322e6ff'%3E%3E_%3C/text%3E%3C/svg%3E"
-    />
+    <title>Amanda Dias | Software Engineering student</title>
+    <meta name="description" content="Amanda Dias, Software Engineering student at Unipampa. Explainable intrusion detection, machine learning and testable code." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23034f46'/%3E%3Crect x='6' y='13' width='20' height='8' rx='4' fill='%23ffa946' transform='rotate(-6 16 17)'/%3E%3C/svg%3E" />
+    <script>
+      // Picks the saved theme, or the system one, before the page paints.
+      document.documentElement.dataset.theme = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    </script>
     <link rel="stylesheet" href="css/style.css" />
   </head>
   <body>
-    <div class="stage">
-      <aside class="side side-left" aria-hidden="true"></aside>
+    <a class="skip" href="#work">Skip to projects</a>
 
-      <main class="screen" id="screen">
-        <header class="titlebar">
-          <span class="dot dot-red"></span>
-          <span class="dot dot-yellow"></span>
-          <span class="dot dot-green"></span>
-          <span class="title">amanda@portfolio: ~</span>
-        </header>
-
-        <section class="output" id="output" aria-live="polite"></section>
-
-        <form class="prompt-line" id="prompt-form" autocomplete="off">
-          <label class="prompt" for="cmd">amanda@portfolio:~$</label>
-          <input
-            class="cmd"
-            id="cmd"
-            type="text"
-            autocapitalize="off"
-            autocorrect="off"
-            spellcheck="false"
-            aria-label="Type a command"
-            placeholder="type a command..."
-          />
-        </form>
-
-        <nav class="quick" aria-label="Command shortcuts">
-          <button type="button" data-cmd="about">about</button>
-          <button type="button" data-cmd="projects">projects</button>
-          <button type="button" data-cmd="research">research</button>
-          <button type="button" data-cmd="skills">skills</button>
-          <button type="button" data-cmd="contact">contact</button>
-          <button type="button" data-cmd="help">help</button>
+    <header class="top">
+      <div class="wrap">
+        <a class="brand" href="#">Amanda Dias</a>
+        <nav class="nav" aria-label="Sections">
+          <a href="#work">Work</a>
+          <a href="#research">Research</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
         </nav>
-      </main>
+        <button class="theme" type="button" aria-label="Switch light and dark theme">
+          <svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5" /><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
+          <svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" /></svg>
+        </button>
+      </div>
+    </header>
 
-      <aside class="side side-right" aria-hidden="true"></aside>
-    </div>
+    <main>
+      <div class="wrap hero">
+        <div>
+          <p class="eyebrow">Software Engineering student · Unipampa, Brazil</p>
+          <h1 class="heading heading-xl">I make models <span class="hl">explain</span> themselves.</h1>
+          <p class="lead">I research explainable intrusion detection. I train models that flag network attacks, then show which features made them decide.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#work">See projects</a>
+            <a class="btn btn-secondary" href="#research">Read about my research</a>
+          </div>
+        </div>
+        <div class="spin" role="img" aria-label="Open to internships and research">
+          <svg viewBox="0 0 132 132" aria-hidden="true"><defs><path id="ring" d="M66 66 m-50 0 a50 50 0 1 1 100 0 a50 50 0 1 1 -100 0" /></defs><text><textPath href="#ring" textLength="306" lengthAdjust="spacing">open to internships · open to research ·</textPath></text></svg>
+          <span class="spin-core"></span>
+        </div>
+      </div>
 
-    <script type="module" src="js/main.js"></script>
+      <section id="work" class="wrap">
+        <p class="eyebrow">Selected work</p>
+        <h2 class="heading">Projects I <span class="hl hl-orange">built</span></h2>
+        <p class="lead">Research prototypes, developer tools and course projects. Private repositories are described without links.</p>
+        <div class="seg" role="group" aria-label="Filter projects by area">
+          <button type="button" aria-pressed="true" data-area="all">All</button>
+          <button type="button" aria-pressed="false" data-area="security">Security</button>
+          <button type="button" aria-pressed="false" data-area="ai">AI research</button>
+          <button type="button" aria-pressed="false" data-area="tools">Tools</button>
+          <button type="button" aria-pressed="false" data-area="algo">Algorithms</button>
+          <button type="button" aria-pressed="false" data-area="product">Product</button>
+        </div>
+
+        <div class="grid">
+          <article class="card" data-area="security">
+            <div class="card-chips"><span class="chip chip-security">Security</span><span class="chip chip-team">Research team</span></div>
+            <h3 class="card-title">Jev IDS</h3>
+            <p class="card-problem">Can a network attack be detected from one flow and five labeled examples?</p>
+            <ul class="card-did">
+              <li>Built a detector that receives one flow plus five examples and returns a typed verdict with the attack class</li>
+              <li>Benchmarked it on <span class="nb">NSL-KDD</span> against an LLM and a Random Forest</li>
+            </ul>
+            <p class="card-result">Pilot F1 0.86, 4.8x faster than the LLM, 15x fewer false alarms than the Random Forest</p>
+            <div class="card-foot">
+              <ul class="card-stack"><li>Python</li><li>scikit-learn</li><li>NSL-KDD</li></ul>
+              <a class="card-link" href="https://github.com/jev-ids/jev-ids">View on GitHub</a>
+            </div>
+          </article>
+
+          <article class="card" data-area="security">
+            <div class="card-chips"><span class="chip chip-security">Security</span><span class="chip chip-private">Private repository</span></div>
+            <h3 class="card-title">TraceXAI-IDS</h3>
+            <p class="card-problem">Operators of electrical substations need to know why a detector raised an alert.</p>
+            <ul class="card-did">
+              <li>Trained XGBoost on IEC 61850 substation traffic and used SHAP to rank the features behind each alert</li>
+              <li>Built two AI agents that work as a team, one that points out red flags and one that audits them against <span class="nb">rule-based</span> checks</li>
+              <li>Compared them with a <span class="nb">single-LLM</span> baseline that gets the same evidence and model, so only the architecture changes</li>
+            </ul>
+            <div class="card-foot">
+              <ul class="card-stack"><li>Python</li><li>XGBoost</li><li>SHAP</li><li>Agno</li></ul>
+            </div>
+          </article>
+
+          <article class="card" data-area="security">
+            <div class="card-chips"><span class="chip chip-security">Security</span><span class="chip chip-private">Private repository</span></div>
+            <h3 class="card-title">Agentic IDS</h3>
+            <p class="card-problem">Can a language model spot attacks in network sessions without training on labeled data?</p>
+            <ul class="card-did">
+              <li>Replayed a dataset as a stream and sent only the ten traffic features of each session to an LLM agent</li>
+              <li>Kept the labels aside as the answer key and scored every verdict with precision, recall and F1</li>
+              <li>Used the reasons the agent gives as its explanation layer</li>
+            </ul>
+            <div class="card-foot">
+              <ul class="card-stack"><li>Python</li><li>Agno</li><li>LLM agents</li></ul>
+            </div>
+          </article>
+
+          <article class="card" data-area="ai">
+            <div class="card-chips"><span class="chip chip-ai">AI research</span></div>
+            <h3 class="card-title">AI agents vs. local conventions</h3>
+            <p class="card-problem">Do AI coding agents follow the conventions of the repository they work in?</p>
+            <ul class="card-did">
+              <li>Designed a controlled experiment with Claude Code on a Python repository</li>
+              <li>Published the protocol, the raw data and the analysis scripts as a replication package</li>
+            </ul>
+            <p class="card-result">120 recorded and analyzed sessions</p>
+            <div class="card-foot">
+              <ul class="card-stack"><li>Python</li><li>Experiment design</li></ul>
+              <a class="card-link" href="https://github.com/amandadiasdev/vv-convencoes-locais-ia-publico">View on GitHub</a>
+            </div>
+          </article>
+
+          <article class="card" data-area="tools">
+            <div class="card-chips"><span class="chip chip-tools">Developer tools</span></div>
+            <h3 class="card-title">PyPipMan</h3>
+            <p class="card-problem">Python projects pile up packages nobody uses and miss packages the code imports.</p>
+            <ul class="card-did">
+              <li>Parsed pyproject.toml, requirements and lock files, then walked the source code with the AST</li>
+              <li>Reported ghost, zombie, missing, unused and outdated packages, checked against PyPI</li>
+              <li>Shipped a CLI, an <span class="nb">arrow-key</span> TUI and a Tkinter dashboard</li>
+            </ul>
+            <div class="card-foot">
+              <ul class="card-stack"><li>Python</li><li>AST</li><li>Click</li><li>rich</li></ul>
+              <a class="card-link" href="https://github.com/amandadiasdev/py-pip-man">View on GitHub</a>
+            </div>
+          </article>
+
+          <article class="card" data-area="tools">
+            <div class="card-chips"><span class="chip chip-tools">Developer tools</span><span class="chip chip-private">Private repository</span><span class="chip chip-team">Team of 5</span></div>
+            <h3 class="card-title">LoupeAI</h3>
+            <p class="card-problem">Millions of GitHub pull request comments are too many to read by hand.</p>
+            <ul class="card-did">
+              <li>Built a functional pipeline with pure functions, lazy evaluation and memoization to clean, filter and aggregate the data</li>
+              <li>Used LLMs to classify each record and to write a short summary of each project's review culture</li>
+              <li>Presented the results in a Streamlit app with export to CSV, JSON, Markdown and PDF</li>
+            </ul>
+            <div class="card-foot">
+              <ul class="card-stack"><li>Python</li><li>Streamlit</li><li>LLMs</li></ul>
+            </div>
+          </article>
+
+          <article class="card" data-area="algo">
+            <div class="card-chips"><span class="chip chip-algo">Algorithms and systems</span><span class="chip chip-private">Private repository</span><span class="chip chip-team">Team of 5</span></div>
+            <h3 class="card-title">Release planning with a genetic algorithm</h3>
+            <p class="card-problem">Which requirements go into the next release when hours are fixed and the team wants high satisfaction with low risk?</p>
+            <ul class="card-did">
+              <li>Modeled the choice as a multiobjective 0/1 knapsack problem</li>
+              <li>Solved it with a classic genetic algorithm ranked by Pareto dominance</li>
+              <li>Picked a single plan from the Pareto front based on the risk a manager accepts</li>
+            </ul>
+            <div class="card-foot">
+              <ul class="card-stack"><li>Python</li><li>JavaScript</li><li>Genetic algorithms</li></ul>
+            </div>
+          </article>
+
+          <article class="card" data-area="algo">
+            <div class="card-chips"><span class="chip chip-algo">Algorithms and systems</span><span class="chip chip-private">Private repository</span></div>
+            <h3 class="card-title">Preen Sort</h3>
+            <p class="card-problem">Can a sorting algorithm discovered by sorting arrays by hand beat the classics?</p>
+            <ul class="card-did">
+              <li>Designed Preen Sort, which scans from both ends and remembers which neighbor pairs are already in order</li>
+              <li>Benchmarked it against five classic algorithms on 9,000 arrays</li>
+            </ul>
+            <p class="card-result">1st of 6 on nearly sorted arrays, 6th of 6 on random ones</p>
+            <div class="card-foot">
+              <ul class="card-stack"><li>Python</li><li>C++</li><li>JavaScript</li></ul>
+            </div>
+          </article>
+
+          <article class="card" data-area="algo">
+            <div class="card-chips"><span class="chip chip-algo">Algorithms and systems</span><span class="chip chip-team">Team project</span></div>
+            <h3 class="card-title">Augmented AVL Tree</h3>
+            <p class="card-problem">Answer <span class="nb">range-maximum</span> queries on a set that keeps changing.</p>
+            <ul class="card-did">
+              <li>Built an AVL tree with parent links and <span class="nb">per-node</span> height, size and subtree maximum</li>
+              <li>Checked it with property tests against a sorted list, a structural validator and trace comparison with an oracle</li>
+            </ul>
+            <div class="card-foot">
+              <ul class="card-stack"><li>Python</li><li>Data structures</li><li>Testing</li></ul>
+              <a class="card-link" href="https://github.com/amandadiasdev/balanced-search-trees">View on GitHub</a>
+            </div>
+          </article>
+
+          <article class="card" data-area="algo">
+            <div class="card-chips"><span class="chip chip-algo">Algorithms and systems</span></div>
+            <h3 class="card-title">Bank race condition lab</h3>
+            <p class="card-problem">What happens when several ATM threads change the same balance at once?</p>
+            <ul class="card-did">
+              <li>Showed lost updates without mutual exclusion and fixed them with a Semaphore(1)</li>
+              <li>Wrote an auditor that finds lost updates in the trace</li>
+            </ul>
+            <div class="card-foot">
+              <ul class="card-stack"><li>Python</li><li>Threads</li><li>Concurrency</li></ul>
+              <a class="card-link" href="https://github.com/amandadiasdev/simulador-bancario-threads">View on GitHub</a>
+            </div>
+          </article>
+
+          <article class="card" data-area="product">
+            <div class="card-chips"><span class="chip chip-product">Product and web</span><span class="chip chip-private">Private repository</span></div>
+            <h3 class="card-title">SmartCEO</h3>
+            <p class="card-problem">A public dental specialty center tracks its referral waitlist from Brazil's public health system (SUS) in spreadsheets.</p>
+            <ul class="card-did">
+              <li>Wrote the specification and the architecture of a web app that orders patients by priority</li>
+              <li>Planned how staff follow each referral from the waitlist to treatment</li>
+            </ul>
+            <div class="card-foot">
+              <ul class="card-stack"><li>Specification</li><li>Architecture</li></ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="research" class="wrap">
+        <div class="stage">
+          <p class="eyebrow">Research</p>
+          <h2 class="heading">Explainable intrusion <span class="hl hl-orange">detection</span></h2>
+          <p class="body">I'm an undergraduate research fellow in XAIID, a project on intelligent and explainable intrusion detection for cyber-physical systems, advised by Prof. Silvio Ereno Quincozes. Power grids and industrial plants mix software with physical machines, so an intrusion can cause real damage. I train models that detect attacks and use Explainable AI (XAI) to show people why a sample was flagged.</p>
+          <div class="stage-stats">
+            <div class="stat"><b>F1 0.86</b>Jev IDS pilot on NSL-KDD</div>
+            <div class="stat"><b>120</b>Claude Code sessions in the conventions study</div>
+            <div class="stat"><b>2026</b>FAPERGS PROBIC research fellowship</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="wrap about">
+        <img class="photo" src="assets/photo.jpg" alt="Amanda Dias smiling at her desk" width="280" height="350" loading="lazy" />
+        <div>
+          <p class="eyebrow">About</p>
+          <h2 class="heading">How I <span class="hl hl-pink">work</span></h2>
+          <p>I'm Amanda, a Software Engineering student at the Federal University of Pampa (Unipampa), in Alegrete, southern Brazil. I like understanding how things work under the hood, from data structures and concurrency to object-oriented design.</p>
+          <p>I write the plan before the code, test what I build and report the numbers as they came out, including when an idea loses.</p>
+          <div class="skills">
+            <div><h3>Languages</h3><ul><li>Python</li><li>Java</li><li>JavaScript</li><li>TypeScript</li></ul></div>
+            <div><h3>Areas</h3><ul><li>Machine learning</li><li>Cybersecurity</li><li>Data structures</li><li>Concurrency</li><li>Testing</li></ul></div>
+            <div><h3>Tools</h3><ul><li>scikit-learn</li><li>Git</li><li>Linux</li><li>LaTeX</li></ul></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="wrap contact">
+        <p class="eyebrow">Contact</p>
+        <h2 class="heading">Let's <span class="hl hl-lavender">talk</span></h2>
+        <p class="lead">I'm open to internships and research collaborations. GitHub is the best place to reach me.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://github.com/amandadiasdev">GitHub profile</a>
+          <a class="btn btn-ghost" href="#work">Back to projects</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <span>Amanda Dias · Alegrete, Brazil</span>
+        <span>Plain HTML, CSS and a little JavaScript, hosted on GitHub Pages.</span>
+      </div>
+    </footer>
+
+    <script src="js/main.js"></script>
   </body>
 </html>
