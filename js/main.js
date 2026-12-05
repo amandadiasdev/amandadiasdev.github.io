@@ -1,4 +1,4 @@
-// Page behavior: filters project cards by area, gives visible cards one of three colors in turn, switches themes, reveals blocks on scroll and fills the scroll progress bar.
+// Page behavior: filters project cards by area, gives visible cards one of three colors in turn, slides the photo gallery, switches themes, reveals blocks on scroll and fills the scroll progress bar.
 
 const cards = [...document.querySelectorAll(".card[data-area]")];
 
@@ -41,3 +41,24 @@ function fillProgressBar() {
 addEventListener("scroll", fillProgressBar, { passive: true });
 addEventListener("resize", fillProgressBar);
 fillProgressBar();
+
+// Moving the gallery one photo forward or back, and returning to the first photo after the last one.
+const gallery = document.querySelector(".gallery");
+function slideGallery(step) {
+  const photos = [...gallery.children];
+  const current = photos.findIndex((photo) => photo.offsetLeft >= gallery.scrollLeft - 2);
+  const atEnd = gallery.scrollLeft + gallery.clientWidth >= gallery.scrollWidth - 2;
+  const target = step > 0 && atEnd ? 0 : Math.min(Math.max(current + step, 0), photos.length - 1);
+  gallery.scrollTo({ left: photos[target].offsetLeft, behavior: "smooth" });
+}
+document.querySelectorAll(".gallery-step").forEach((button) => button.addEventListener("click", () => slideGallery(Number(button.dataset.step))));
+
+// Advancing the gallery by itself every four seconds, paused while the visitor points at it or focuses it, and off for reduced motion.
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let galleryPaused = false;
+const galleryArea = gallery.parentElement;
+galleryArea.addEventListener("pointerenter", () => (galleryPaused = true));
+galleryArea.addEventListener("pointerleave", () => (galleryPaused = false));
+galleryArea.addEventListener("focusin", () => (galleryPaused = true));
+galleryArea.addEventListener("focusout", () => (galleryPaused = false));
+setInterval(() => reducedMotion || galleryPaused || slideGallery(1), 4000);
