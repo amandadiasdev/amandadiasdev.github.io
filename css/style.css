@@ -86,7 +86,8 @@ section { margin-top: var(--space-24); }
 .nav { display: flex; gap: var(--space-6); }
 .nav a { font: 700 16px/20px var(--font-display); color: var(--on-surface); text-decoration: none; }
 .nav a:hover { text-decoration: underline; }
-.theme { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--outline); background: transparent; color: var(--on-surface); cursor: pointer; display: grid; place-items: center; }
+.theme { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--outline); background: transparent; color: var(--on-surface); cursor: pointer; display: grid; place-items: center; transition: transform .3s, background-color .2s; }
+.theme:hover { transform: rotate(-20deg); background: var(--surface-container); }
 .theme:focus-visible, .nav a:focus-visible, .brand:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
 .progress { position: absolute; left: 0; bottom: -1.5px; width: 100%; height: 4px; background: var(--highlight-coral); transform: scaleX(0); transform-origin: left; }
 .theme .moon, [data-theme="dark"] .theme .sun { display: none; }
@@ -94,11 +95,13 @@ section { margin-top: var(--space-24); }
 
 /* Button */
 .btn { display: inline-flex; align-items: center; gap: var(--space-2); padding: var(--space-3) 22px; border-radius: var(--radius-pill); border: 2px solid transparent; font: 700 16px/20px var(--font-display); cursor: pointer; text-decoration: none; box-shadow: var(--shadow-press); transition: transform .12s, box-shadow .12s; }
+.btn:hover { transform: translateY(-2px) rotate(-1.5deg); box-shadow: 0 5px 0 #1a1a1a; }
 .btn:active { transform: translateY(3px); box-shadow: none; }
 .btn:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
 .btn-primary { background: var(--primary); color: var(--on-primary); }
 .btn-secondary { background: var(--secondary-container); color: var(--on-secondary-container); }
 .btn-ghost { background: transparent; color: var(--on-surface); border-color: var(--outline); box-shadow: none; }
+.btn-ghost:hover { box-shadow: none; background: var(--surface-container); }
 .btn-ghost:active { transform: none; background: var(--surface-container); }
 
 /* Chip */
@@ -139,8 +142,9 @@ section { margin-top: var(--space-24); }
 /* Projects */
 .work-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--space-6); }
 .seg { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: var(--radius-lg); background: var(--surface-container); margin-top: var(--space-8); }
-.seg button { border: 0; border-radius: var(--radius-pill); padding: 10px 18px; background: transparent; color: var(--on-surface); font: 700 16px/20px var(--font-display); cursor: pointer; }
-.seg button[aria-pressed="true"] { background: var(--surface-container-low); box-shadow: 0 0 0 1.5px var(--outline); }
+.seg button { border: 0; border-radius: var(--radius-pill); padding: 10px 18px; background: transparent; color: var(--on-surface); font: 700 16px/20px var(--font-display); cursor: pointer; transition: background-color .15s, transform .15s; }
+.seg button:hover { background: var(--surface-container-high); transform: translateY(-2px); }
+.seg button[aria-pressed="true"], .seg button[aria-pressed="true"]:hover { background: var(--surface-container-low); box-shadow: 0 0 0 1.5px var(--outline); }
 .seg button:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
 .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-6); margin-top: var(--space-8); }
 .card { background: var(--surface-container-low); border: 1.5px solid var(--outline-variant); border-radius: var(--radius-md); padding: var(--space-6); display: flex; flex-direction: column; gap: var(--space-4); }
@@ -230,8 +234,8 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .spin svg { animation: none; }
-  .btn, .stat { transition: none; }
-  .stat:hover { transform: none; }
+  .btn, .stat, .seg button, .theme { transition: none; }
+  .stat:hover, .btn:hover, .seg button:hover, .theme:hover { transform: none; }
   .js .reveal, .js .reveal .hl::before { opacity: 1; transform: none; transition: none; }
   .js .reveal .hl::before { transform: rotate(-1.2deg); }
 }
