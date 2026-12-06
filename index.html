@@ -13,7 +13,7 @@
       // Marking that scripts run, so scroll animations only hide content when they can show it again.
       document.documentElement.classList.add("js");
     </script>
-    <link rel="stylesheet" href="css/style.css?v=5" />
+    <link rel="stylesheet" href="css/style.css?v=8" />
   </head>
   <body>
     <a class="skip" href="#work">Skip to projects</a>
@@ -25,6 +25,7 @@
           <a href="#work">Work</a>
           <a href="#research">Research</a>
           <a href="#events">Events</a>
+          <a href="#slides">Slides</a>
           <a href="#about">About</a>
           <a href="#contact">Contact</a>
         </nav>
@@ -281,11 +282,57 @@
             <figure class="shot"><img src="assets/gallery/10.jpg" alt="Amanda smiling in front of a wall of green binary digits" width="600" height="800" loading="lazy" /><figcaption><span class="chip chip-team">Event</span>CSBC 2026, Gramado.</figcaption></figure>
             <figure class="shot"><img src="assets/gallery/11.jpg" alt="Amanda pointing at a projected slide" width="360" height="800" loading="lazy" /><figcaption><span class="chip chip-team">Presentation</span>Presenting a class project.</figcaption></figure>
             <figure class="shot"><img src="assets/gallery/12.jpg" alt="Six students wearing matching Dev Team Py shirts" width="600" height="800" loading="lazy" /><figcaption><span class="chip chip-team">Presentation</span>Class project where our team created a fictional company.</figcaption></figure>
+            <figure class="shot wide" style="--ratio: 1.333"><img src="assets/gallery/pet-saude-1.jpg" alt="Amanda seated in a panel of students next to a projected slide about the PET-Saúde technology group" width="1067" height="800" loading="lazy" /><figcaption><span class="chip chip-team">Project</span>PET-Saúde e-Cidadania, a Unipampa digital health program I took part in.</figcaption></figure>
+            <figure class="shot wide" style="--ratio: 1.333"><img src="assets/gallery/pet-saude-2.jpg" alt="Students and a professor working on laptops in a meeting room with a video call projected" width="1067" height="800" loading="lazy" /><figcaption><span class="chip chip-team">Project</span>Team meeting at PET-Saúde e-Cidadania.</figcaption></figure>
             <figure class="shot wide" style="--ratio: 1.334"><img src="assets/gallery/15.jpg" alt="Group in Software Engineering shirts in front of a Unipampa banner" width="1067" height="800" loading="lazy" /><figcaption><span class="chip chip-team">Leadership</span>Student association (diretório acadêmico), where I'm vice president.</figcaption></figure>
             <figure class="shot"><img src="assets/gallery/16.jpg" alt="Students sitting together on a staircase" width="600" height="800" loading="lazy" /><figcaption><span class="chip chip-team">Organizing</span>Student welcome event I helped organize.</figcaption></figure>
             <figure class="shot"><img src="assets/gallery/17.jpg" alt="Amanda pointing at a diagram projected on the wall" width="369" height="800" loading="lazy" /><figcaption><span class="chip chip-team">Presentation</span>Explaining a diagram during a presentation.</figcaption></figure>
             <figure class="shot"><img src="assets/gallery/18.jpg" alt="Amanda speaking to an audience next to a projected Unipampa slide" width="600" height="800" loading="lazy" /><figcaption><span class="chip chip-team">Talk</span>Presenting Unipampa at Gurias of Code 2025.</figcaption></figure>
             <figure class="shot"><img src="assets/gallery/19.jpg" alt="Large group in purple shirts posing in an auditorium" width="600" height="800" loading="lazy" /><figcaption><span class="chip chip-team">Organizing</span>With the Gurias of Code 2025 organizers.</figcaption></figure>
+        </div>
+      </section>
+
+      <section id="slides" class="wrap">
+        <div class="work-head reveal">
+          <div>
+            <p class="eyebrow">Slides</p>
+            <h2 class="heading">Decks I <span class="hl">design</span></h2>
+            <p class="lead">A few slides from presentations I designed in Figma. Click a deck to flip to the next slide.</p>
+          </div>
+          <div class="gallery-nav">
+            <button class="gallery-step" type="button" data-step="-1" aria-label="Previous deck"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
+            <button class="gallery-step" type="button" data-step="1" aria-label="Next deck"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
+          </div>
+        </div>
+        <div class="decks reveal" tabindex="0" aria-label="Slide decks I designed">
+          <figure class="deck" style="--pad: var(--highlight-lavender)">
+            <button class="deck-stack" type="button" aria-label="Show the next slide of 0/1 Knapsack Problem"><img src="assets/slides/knapsack-3.jpg" alt="Slide comparing the genetic algorithm with random search in a table and a box plot" width="1280" height="720" loading="lazy" data-pos="2" /><img src="assets/slides/knapsack-2.jpg" alt="Slide showing a plan as a vector of bits next to its Python code" width="1280" height="720" loading="lazy" data-pos="1" /><img src="assets/slides/knapsack-1.jpg" alt="Cover slide titled 0/1 Knapsack Problem with a character made of bit cells" width="1280" height="720" loading="lazy" data-pos="0" /></button>
+            <figcaption><span class="chip chip-team">Course project</span><strong>0/1 Knapsack Problem</strong>A genetic algorithm told as a game, with characters made of bits and real code from the project. 15 slides.</figcaption>
+          </figure>
+          <figure class="deck" style="--pad: var(--highlight-orange)">
+            <button class="deck-stack" type="button" aria-label="Show the next slide of AI agents for teaching"><img src="assets/slides/oficina-3.jpg" alt="Slide with five numbered cards on the ingredients of a good request" width="1280" height="720" loading="lazy" data-pos="2" /><img src="assets/slides/oficina-2.jpg" alt="Slide with three cards about common mistakes when asking AI for help" width="1280" height="720" loading="lazy" data-pos="1" /><img src="assets/slides/oficina-1.jpg" alt="Workshop cover titled Agentes de IA para potencializar sua produtividade, with a robot at the center" width="1280" height="720" loading="lazy" data-pos="0" /></button>
+            <figcaption><span class="chip chip-team">Workshop</span><strong>AI agents for teaching</strong>Workshop for professors who had never used AI, about agents, good requests and daily tasks. 12 slides.</figcaption>
+          </figure>
+          <figure class="deck" style="--pad: var(--highlight-pink)">
+            <button class="deck-stack" type="button" aria-label="Show the next slide of Set up Claude, step by step"><img src="assets/slides/oficina2-3.jpg" alt="Slide with steps for drawing diagrams and a 10 minute practice box" width="1280" height="720" loading="lazy" data-pos="2" /><img src="assets/slides/oficina2-2.jpg" alt="Slide with four numbered steps for asking AI for a visual, beside a vague and a good example" width="1280" height="720" loading="lazy" data-pos="1" /><img src="assets/slides/oficina2-1.jpg" alt="Workshop cover titled Configure o Claude e crie materiais visuais passo a passo" width="1280" height="720" loading="lazy" data-pos="0" /></button>
+            <figcaption><span class="chip chip-team">Workshop</span><strong>Set up Claude, step by step</strong>Hands-on follow-up on CLAUDE.md files, references, slides and diagrams. 20 slides.</figcaption>
+          </figure>
+          <figure class="deck" style="--pad: #cdebdd">
+            <button class="deck-stack" type="button" aria-label="Show the next slide of Gate-First Development"><img src="assets/slides/gfd-3.jpg" alt="Slide on a light W model linking each artifact to the test written with it" width="1280" height="720" loading="lazy" data-pos="2" /><img src="assets/slides/gfd-2.jpg" alt="Slide with the four phases of the process and the gates between them" width="1280" height="720" loading="lazy" data-pos="1" /><img src="assets/slides/gfd-1.jpg" alt="Cover titled Gate-First Development with a smiling yellow door and eight numbered gates" width="1280" height="720" loading="lazy" data-pos="0" /></button>
+            <figcaption><span class="chip chip-team">Class</span><strong>Gate-First Development</strong>Lesson on our team's software process, where each phase opens only after its tests pass. 30 slides.</figcaption>
+          </figure>
+          <figure class="deck" style="--pad: #ffd9cf">
+            <button class="deck-stack" type="button" aria-label="Show the next slide of PyPipMan"><img src="assets/slides/pypipman-3.jpg" alt="Slide with project numbers, lines of code per package and the folder tree" width="1280" height="720" loading="lazy" data-pos="2" /><img src="assets/slides/pypipman-2.jpg" alt="Slide explaining that the tool crosses code, configuration and PyPI to find divergences" width="1280" height="720" loading="lazy" data-pos="1" /><img src="assets/slides/pypipman-1.jpg" alt="Cover of PyPipMan, a Python dependency analyzer, with counts of ghost, zombie and outdated packages" width="1280" height="720" loading="lazy" data-pos="0" /></button>
+            <figcaption><span class="chip chip-team">Course project</span><strong>PyPipMan</strong>Our team's Python dependency analyzer, from the problem to a live demo. 17 slides.</figcaption>
+          </figure>
+          <figure class="deck" style="--pad: var(--highlight-lavender)">
+            <button class="deck-stack" type="button" aria-label="Show the next slide of Loupe AI"><img src="assets/slides/loupe-3.jpg" alt="Slide with the simplified pipeline from raw comments to final metrics" width="1280" height="720" loading="lazy" data-pos="2" /><img src="assets/slides/loupe-2.jpg" alt="Slide with the main question and the dataset of 550 comments from 100 pull requests" width="1280" height="720" loading="lazy" data-pos="1" /><img src="assets/slides/loupe-1.jpg" alt="Cover of Loupe AI with sticky notes of pull request review comments" width="1280" height="720" loading="lazy" data-pos="0" /></button>
+            <figcaption><span class="chip chip-team">Course project</span><strong>Loupe AI</strong>Tool that turns pull request review comments into a report on project health. 19 slides.</figcaption>
+          </figure>
+          <figure class="deck" style="--pad: var(--highlight-orange)">
+            <button class="deck-stack" type="button" aria-label="Show the next slide of Turing machines"><img src="assets/slides/turing-3.jpg" alt="Slide with the state diagram of a Turing machine and its tape" width="1280" height="720" loading="lazy" data-pos="2" /><img src="assets/slides/turing-2.jpg" alt="Slide defining the language of words made of two equal copies separated by a hash" width="1280" height="720" loading="lazy" data-pos="1" /><img src="assets/slides/turing-1.jpg" alt="Cover titled Máquina de Turing Comum e com Múltiplas Trilhas with an illustration of Alan Turing and a tape" width="1280" height="720" loading="lazy" data-pos="0" /></button>
+            <figcaption><span class="chip chip-team">Course project</span><strong>Turing machines</strong>Single-track and multi-track Turing machines for the same language, traced step by step on the tape. 37 slides.</figcaption>
+          </figure>
         </div>
       </section>
 
@@ -326,6 +373,6 @@
       </div>
     </footer>
 
-    <script src="js/main.js?v=5"></script>
+    <script src="js/main.js?v=8"></script>
   </body>
 </html>
